@@ -1,0 +1,103 @@
+.new-arrivals-section {
+  max-width: 1300px;
+  margin: 6rem auto;
+  padding: 0 20px;
+}
+
+.new-arrivals-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.new-arrivals-header p {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.new-arrivals-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.na-feature {
+  flex: 1;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  min-height: 500px;
+}
+
+.na-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  position: absolute;
+  top: 0; left: 0;
+}
+
+.na-feature:hover img {
+  transform: scale(1.05);
+}
+
+.na-feature-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 3rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.na-feature-overlay h3 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.na-shop-btn {
+  background: white;
+  color: black;
+  border: 1px solid white;
+  padding: 0.8rem 2rem;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.na-shop-btn:hover {
+  background: transparent;
+  color: white;
+}
+
+.na-products {
+  flex: 1.5;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.na-product-wrapper .product-card {
+  height: 100%; /* Ensure cards stretch fully */
+}
+
+@media (max-width: 900px) {
+  .new-arrivals-layout {
+    flex-direction: column;
+  }
+  .na-feature {
+    height: 400px;
+    flex: none;
+  }
+}
