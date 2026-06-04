@@ -74,18 +74,8 @@ const products = [
     }
 ];
 
-const path = require('path');
-
 app.get('/api/products', (req, res) => {
     res.json(products);
-});
-
-// Serve the static frontend build in production
-app.use(express.static(path.join(__dirname, '../client/build')));
-
-// Catch-all route to serve React app for any other requests (helps with client-side routing)
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
 });
 
 app.listen(PORT, () => {
